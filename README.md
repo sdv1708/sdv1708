@@ -10,7 +10,7 @@ I work on document review, model evaluation, and agent workflows. I’m interest
 
 ### Virtual Gold · Software Engineer, AI
 
-*June 2026 – present*
+*August 2026 – present*
 
 I’m designing an AI-assisted document review workflow around three decisions.
 
@@ -53,7 +53,7 @@ I contributed two merged adapters to EvalTrust so teams can audit evaluation exp
 
 ## Education
 
-- **M.S. in Information Systems**, University of Maryland, Robert H. Smith School of Business (2025)
+- **M.S. in Information Systems**, University of Maryland, Robert H. Smith School of Business (2026)
 - **B.S. in Electronics Engineering**, PES University (2022)
 
 ---
