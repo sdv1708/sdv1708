@@ -1,173 +1,61 @@
-<p align="center">
-  <img src="./assets/profile-header.svg" alt="Sanjay DV — Software Engineer focused on agentic systems and backend engineering" width="100%">
-</p>
+# Sanjay DV
 
-<p align="center">
-  <a href="https://portfolio-shell.dvsanjay9.workers.dev">Portfolio</a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/sanjay-dv/">LinkedIn</a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="mailto:reach.sdv1708@gmail.com">Email</a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="https://github.com/sdv1708?tab=repositories">Repositories</a>
-</p>
+**Software engineer building applied AI and backend systems.**
 
-## Somewhere between distributed systems and applied AI.
+I work on document review, model evaluation, and agent workflows. I’m interested in how these systems handle incomplete evidence and how a reviewer can trace a result back to its source.
 
-I am a software engineer working across agentic AI, backend engineering, and
-distributed systems. I am deeply interested in system design, the intricacies
-behind reliable software, and building backend and AI systems that remain
-understandable, scalable, and maintainable as they grow.
+[Portfolio](https://portfolio-shell.dvsanjay9.workers.dev) · [LinkedIn](https://www.linkedin.com/in/sanjay-dv/) · [Email](mailto:reach.sdv1708@gmail.com) · [Repositories](https://github.com/sdv1708?tab=repositories)
 
-My work spans multi-agent workflows, retrieval systems, evaluation pipelines,
-concurrency-safe APIs, and the lower-level mechanics behind language models and
-distributed storage.
+## Current work
 
-Away from the terminal, I am usually watching MMA, cooking something ambitious,
-working out, or riding motorcycles. I am also slowly turning my own bike into a
-café racer.
+### Virtual Gold · Software Engineer, AI
 
-## Featured projects
+*June 2026 – present*
 
-### [PostMortem AI](https://github.com/sdv1708/postmortem)
+I’m designing an AI-assisted document review workflow around three decisions.
 
-An evidence-first incident analysis system that turns logs, traces, and deployment
-notes into a reviewable postmortem. Its six-stage pipeline uses specialized
-generation, criticism, and verification steps; every claim is cited or marked as
-an assumption, and the final root-cause decision remains with a human reviewer.
+- **Use vision selectively.** Start with PDF text and OCR, then use document templates to read routine fields. Send ambiguous regions to a vision model, where it can add the most value.
+- **Make findings reproducible.** A deterministic evaluator applies versioned rules to typed facts and treats missing evidence as unknown. The model supplies bounded observations and explains findings from the evaluator’s trace. The same facts and rule version produce the same outcome.
+- **Keep reviewers in control.** Findings point to source evidence. Reviewers can inspect the relevant document regions, correct an observation, and rerun the checks before signing off.
 
-[Repository](https://github.com/sdv1708/postmortem) /
-[Live demo](https://postmortem-frontend-euyq.onrender.com/)
+## Selected projects
 
-`Python` `FastAPI` `Next.js` `TypeScript` `Pydantic` `SQLAlchemy`
+### Performance & Quality Lab
 
-### [Executive Intelligence Copilot](https://github.com/sdv1708/intelligence_copilot)
+I built a performance studio for comparing model-serving projections against workload requirements and a benchmark suite for testing when a small set of questions is enough for a go/no-go decision. The two-stage policy starts with a stratified probe and runs the full set when the confidence interval leaves the decision uncertain.
 
-A supervisor-orchestrated RAG system that converts meeting documents into cited
-executive briefs and grounded follow-up answers. Parallel research agents,
-evidence-preserving retrieval, cross-meeting memory, and execution traces make
-the system's conclusions inspectable.
+In a preregistered replay on saved grades from **28 held-out LiveCodeBench models**, the policy passed all three criteria. Across 61 thresholds, it used **43.3% of the estimated tokens for a full run**. Of 1,708,000 replayed decisions, 601 differed from the full-set result. Near the target score, the policy often needed the full run.
 
-`FastAPI` `LangGraph` `React` `TypeScript` `FAISS` `SQLite`
+[Repository](https://github.com/sdv1708/ai-model-benchmark) · [Methods and results](https://github.com/sdv1708/ai-model-benchmark/blob/main/docs/results.md) · [Performance Studio](https://ai-model-quality-challenge-rho.vercel.app/) · [EvalScope adapters](https://github.com/sdv1708/evalscope-pruning)
 
-### [Concurrent Reservation API](https://github.com/sdv1708/concurrent-reservation)
+### PostMortem AI
 
-A hotel reservation backend built around transactional correctness. Row-level
-locking prevents double bookings, a strict state machine governs reservation and
-payment transitions, and signed Stripe webhooks safely finalize asynchronous
-payments.
+A six-stage incident analysis pipeline that proposes competing causes, challenges them against the full evidence, and verifies citations down to the source line. The on-call reviewer inspects the objections and makes the final root-cause decision.
 
-`Python` `FastAPI` `SQLAlchemy` `PostgreSQL` `Stripe` `pytest`
+[Repository](https://github.com/sdv1708/postmortem) · [Evaluation results](https://github.com/sdv1708/postmortem#measured-results) · [Demo](https://postmortem-frontend-euyq.onrender.com/incidents)
 
-## Currently developing
+### More projects
 
-### [Distributed Key-Value Store](https://github.com/sdv1708/distributed-kv-store)
-
-Designing a key-value store from first principles, beginning with a crash-safe
-LSM-tree storage engine using a write-ahead log, memtable, SSTables, Bloom
-filters, compaction, and tombstones. The distributed design explores consistent
-hashing, replication, tunable quorums, and vector-clock conflict detection.
-
-`Python` `LSM tree` `WAL` `consistent hashing` `quorum consensus`
-
-### [GPT from Scratch](https://github.com/sdv1708/gpt-scratch)
-
-Building a working GPT one primitive at a time. The completed foundations derive
-gradient descent, backpropagation, initialization, and normalization explicitly
-in NumPy and PyTorch; attention and transformer blocks are now in progress.
-
-`Python` `NumPy` `PyTorch` `transformers` `first-principles ML`
+- **Executive Intelligence Copilot** turns meeting documents into cited briefs and grounded answers. LangGraph runs parallel research and records the retrieval trace so readers can see what supported the brief. [Repository](https://github.com/sdv1708/intelligence-copilot)
+- **Concurrent Reservation API** protects nightly inventory with PostgreSQL row locks and uses signed Stripe webhooks to finalize bookings. One inventory module owns availability and hold transitions. [Repository](https://github.com/sdv1708/concurrent-reservation)
+- **Distributed Key-Value Store** has a checksummed write-ahead log with configurable `fsync` and crash recovery. It also prototypes quorum reads and writes and vector-clock conflict detection. [Repository](https://github.com/sdv1708/distributed-kv-store)
+- **GPT from Scratch** implements backpropagation in NumPy and normalization in PyTorch. The current focus is attention and transformer blocks. [Repository](https://github.com/sdv1708/gpt-scratch)
 
 ## Open source
 
-### [EvalTrust](https://github.com/k-dickinson/evaltrust)
+I contributed two merged adapters to EvalTrust so teams can audit evaluation exports directly. The adapters detect native export formats, report records without usable scores, and include fixtures for ingestion and routing. [LangSmith adapter](https://github.com/k-dickinson/evaltrust/pull/62) · [Ragas adapter](https://github.com/k-dickinson/evaltrust/pull/77)
 
-EvalTrust audits whether LLM evaluation results provide enough statistical
-evidence to support model-selection and release decisions. I contributed two
-merged input adapters that let users work directly with native evaluation
-exports instead of reshaping them into generic CSV files first.
+## Earlier experience
 
-- [LangSmith run-export adapter](https://github.com/k-dickinson/evaltrust/pull/62) —
-  added structural format detection, per-example feedback scoring, skipped-row
-  handling, registry integration, documentation, and test coverage.
-- [Ragas result-export adapter](https://github.com/k-dickinson/evaltrust/pull/77) —
-  added native ingestion for RAG evaluation metrics such as faithfulness, answer
-  relevancy, and context precision, including invalid-score handling,
-  documentation, and tests.
-
-`Python` `LLM evaluation` `LangSmith` `Ragas` `pytest`
-
-## Experience
-
-**Software Engineer, AI — Virtual Gold**<br>
-*June 2026 – Present*
-
-- Deeply involved in learning, implementing, and understanding agentic workflows
-  and applications, with an emphasis on turning emerging patterns into reliable,
-  production-minded software.
-- Exploring how orchestration, tool use, memory, evaluation, and human oversight
-  fit together when agentic ideas move from experimentation into real
-  applications.
-
-**Software Engineer Intern, AI — Connyct / CampusAI**<br>
-*September 2025 – December 2025*
-
-- Developed and deployed a production LLM recommendation service that combined
-  retrieval-augmented generation, Elasticsearch vector search, Redis caching,
-  Amazon Bedrock, and containerized deployment on AWS ECS.
-- Improved recommendation relevance and service responsiveness through
-  multi-signal ranking, retrieval tuning, and caching strategies designed for
-  repeated production workloads.
-- Built an evaluation framework around hallucination, relevance, groundedness,
-  and latency, then integrated regression gates into CI/CD so model and prompt
-  changes could be assessed before release.
-
-**Software Development Engineer — University of Maryland, Community Preservation Trust**<br>
-*February 2025 – December 2025*
-
-- Helped replace fragmented email-based and handwritten rental processes with a
-  centralized, multi-tenant platform for applicants and administrators.
-- Developed Flask REST APIs and React workflows around application submission,
-  review, and administration, giving each user group a clearer and more
-  consistent operational path.
-- Applied JWT authentication and role-based access control to protect tenant
-  boundaries and keep sensitive workflows limited to the appropriate users.
-
-**Software Development Engineer, AI and Backend — IQVIA**<br>
-*March 2022 – July 2024*
-
-- Built an Azure-hosted document-intelligence workflow that combined language
-  models, serverless functions, and object storage to improve the consistency of
-  structured data extracted from regulatory documents.
-- Designed an Airflow-orchestrated processing pipeline that used OCR, validation
-  rules, and confidence-based routing to avoid unnecessary model inference while
-  improving throughput and recovery from document failures.
-- Developed event-driven backend services with Azure Service Bus topics, queues,
-  retries, and dead-letter handling, creating a more resilient path for
-  asynchronous message processing.
-- Built FastAPI and SQLAlchemy services over PostgreSQL payment data, giving
-  operations teams clearer access to transaction summaries, outstanding
-  balances, and revenue indicators.
-
-## Engineering toolkit
-
-| Area | Technologies |
-| --- | --- |
-| Languages | Python, TypeScript, SQL |
-| Applied AI | LLMs, RAG, LangChain, LangGraph, Google ADK, DeepEval, PyTorch, scikit-learn, Hugging Face |
-| Backend and data | FastAPI, Flask, React, PostgreSQL, MySQL, Redis, Pinecone, Kafka, Airflow, Elasticsearch |
-| Infrastructure | AWS, Azure, Docker, Kubernetes, CI/CD, Linux, Claude Code, Cursor |
+- **Connyct / CampusAI · Software Engineer Intern, AI** (Sep–Dec 2025). Shipped a retrieval-augmented recommendation service with Elasticsearch, Redis, Amazon Bedrock, and AWS ECS. Added CI/CD gates for relevance, groundedness, hallucinations, and latency.
+- **University of Maryland, Community Preservation Trust · Software Development Engineer** (Feb–Dec 2025). Built Flask APIs and React workflows for a multi-tenant rental application platform, with JWT authentication and role-based access.
+- **IQVIA · Software Development Engineer, AI and Backend** (Mar 2022–Jul 2024). Built document extraction pipelines with OCR, confidence-based routing, and Airflow, along with event-driven services on Azure Service Bus and FastAPI services backed by PostgreSQL.
 
 ## Education
 
-**M.S. in Information Systems** — University of Maryland, Robert H. Smith School
-of Business, December 2025
-
-**B.S. in Electronics Engineering** — PES University, May 2022
+- **M.S. in Information Systems**, University of Maryland, Robert H. Smith School of Business (2025)
+- **B.S. in Electronics Engineering**, PES University (2022)
 
 ---
 
-I am open to backend, applied AI, and ML infrastructure opportunities in the
-United States. The best way to reach me is through
-[LinkedIn](https://www.linkedin.com/in/sanjay-dv/) or
-[email](mailto:reach.sdv1708@gmail.com).
+I’m open to backend, applied AI, and ML infrastructure roles in the United States. Outside work, I follow MMA, cook, and am turning my motorcycle into a café racer.
