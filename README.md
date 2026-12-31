@@ -4,7 +4,7 @@
 
 I work on document review, model evaluation, and agent workflows. I’m interested in how these systems handle incomplete evidence and how a reviewer can trace a result back to its source.
 
-[Portfolio](https://portfolio-shell.dvsanjay9.workers.dev) · [LinkedIn](https://www.linkedin.com/in/sanjay-dv/) · [Email](mailto:reach.sdv1708@gmail.com) · [Repositories](https://github.com/sdv1708?tab=repositories)
+[Portfolio](https://portfolio-shell-etr.pages.dev/) · [LinkedIn](https://www.linkedin.com/in/sanjay-dv/) · [Email](mailto:reach.sdv1708@gmail.com) · [Repositories](https://github.com/sdv1708?tab=repositories)
 
 ## Current work
 
@@ -12,11 +12,11 @@ I work on document review, model evaluation, and agent workflows. I’m interest
 
 *August 2026 – present*
 
-I’m designing an AI-assisted document review workflow around three decisions.
+I’m the sole engineer on a move-in compliance review application for a property-management client. It reads lease PDFs, reconciles them with ledger records, and tests them against versioned rules. Three decisions shape it.
 
-- **Use vision selectively.** Start with PDF text and OCR, then use document templates to read routine fields. Send ambiguous regions to a vision model, where it can add the most value.
-- **Make findings reproducible.** A deterministic evaluator applies versioned rules to typed facts and treats missing evidence as unknown. The model supplies bounded observations and explains findings from the evaluator’s trace. The same facts and rule version produce the same outcome.
-- **Keep reviewers in control.** Findings point to source evidence. Reviewers can inspect the relevant document regions, correct an observation, and rerun the checks before signing off.
+- **Read with templates first.** Document templates read routine fields from the PDF and record an evidence box for every value. A vision model for the hard page regions is designed but not built yet.
+- **Make findings reproducible.** A deterministic rule engine applies versioned rules to typed facts and records a decision trace for each finding. Missing evidence gives “Details missing” and names the missing fact instead of a guess. The same facts and rule version produce the same outcome.
+- **Keep reviewers in control.** Each finding links to the exact PDF region or ledger row behind it. Reviewers can inspect the relevant document regions, correct an observation, and rerun the checks before signing off.
 
 ## Selected projects
 
@@ -39,6 +39,7 @@ A six-stage incident analysis pipeline that proposes competing causes, challenge
 - **Executive Intelligence Copilot** turns meeting documents into cited briefs and grounded answers. LangGraph runs parallel research and records the retrieval trace so readers can see what supported the brief. [Repository](https://github.com/sdv1708/intelligence-copilot)
 - **Concurrent Reservation API** protects nightly inventory with PostgreSQL row locks and uses signed Stripe webhooks to finalize bookings. One inventory module owns availability and hold transitions. [Repository](https://github.com/sdv1708/concurrent-reservation)
 - **Distributed Key-Value Store** has a checksummed write-ahead log with configurable `fsync` and crash recovery. It also prototypes quorum reads and writes and vector-clock conflict detection. [Repository](https://github.com/sdv1708/distributed-kv-store)
+- **Portfolio** draws an animated line figure for each project and has an AI assistant that answers from the same profile data as the page. It uses TypeScript without a framework and runs on Cloudflare. [Live site](https://portfolio-shell-etr.pages.dev/) · [Repository](https://github.com/sdv1708/portfolio-shell)
 - **GPT from Scratch** implements backpropagation in NumPy and normalization in PyTorch. The current focus is attention and transformer blocks. [Repository](https://github.com/sdv1708/gpt-scratch)
 
 ## Open source
@@ -49,7 +50,7 @@ I contributed two merged adapters to EvalTrust so teams can audit evaluation exp
 
 - **Connyct / CampusAI · Software Engineer Intern, AI** (Sep–Dec 2025). Shipped a retrieval-augmented recommendation service with Elasticsearch, Redis, Amazon Bedrock, and AWS ECS. Added CI/CD gates for relevance, groundedness, hallucinations, and latency.
 - **University of Maryland, Community Preservation Trust · Software Development Engineer** (Feb–Dec 2025). Built Flask APIs and React workflows for a multi-tenant rental application platform, with JWT authentication and role-based access.
-- **IQVIA · Software Development Engineer, AI and Backend** (Mar 2022–Jul 2024). Built document extraction pipelines with OCR, confidence-based routing, and Airflow, along with event-driven services on Azure Service Bus and FastAPI services backed by PostgreSQL.
+- **IQVIA · Software Development Engineer, AI and Backend** (Mar 2022–Jul 2024). Improved regulatory Q&A extraction accuracy from about 55% to 95%. Built document extraction pipelines with OCR, confidence-based routing, and Airflow, along with event-driven services on Azure Service Bus and FastAPI services backed by PostgreSQL.
 
 ## Education
 
